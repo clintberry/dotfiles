@@ -52,17 +52,9 @@ brew "cocoapods"
 ###############################################################################
 
 cask "gcloud-cli" # replaces the old `google-cloud-sdk` cask
-brew "azure-cli"
-brew "azcopy"
 brew "doctl"      # DigitalOcean
 brew "cloud-sql-proxy"
 brew "tailscale"
-brew "helmfile"   # pulls in helm
-brew "kubectx"
-brew "ko"         # build/deploy Go on Kubernetes
-brew "temporal"
-brew "airbytehq/tap/abctl"
-brew "cloudquery/tap/cloudquery"
 
 ###############################################################################
 # Databases
