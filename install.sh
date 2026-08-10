@@ -31,11 +31,13 @@ Steps:
   zsh        Oh My Zsh, Powerlevel10k, tmux plugin manager
   vscode     Link VS Code settings, keybindings, and snippets
   macos      Apply macOS system defaults
+             asks for sudo once to set energy, time zone, and software update
 
 With no arguments, all steps run in the order above.
 
 Environment:
   GIT_NAME, GIT_EMAIL, GIT_SIGNING_KEY   skip the prompts in the git step
+  COMPUTER_NAME                          set the machine name in the macos step
 EOF
 }
 
