@@ -62,7 +62,6 @@ brew "tailscale"
 
 brew "mariadb"
 brew "mysql-client@8.4", link: true
-brew "supabase/tap/supabase"
 
 ###############################################################################
 # Dev tools
