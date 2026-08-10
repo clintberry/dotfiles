@@ -1,27 +1,29 @@
+#!/usr/bin/env bash
+#
+# Link VS Code settings, keybindings, and snippets.
+# Extensions are handled by the `vscode` entries in the Brewfile.
 
-# VSCode
-ln -s $HOME/.dotfiles/VSCode/settings.json $HOME/Library/Application\ Support/Code/User/settings.json
-ln -s $HOME/.dotfiles/VSCode/keybindings.json $HOME/Library/Application\ Support/Code/User/keybindings.json
-ln -s $HOME/.dotfiles/VSCode/snippets/ $HOME/Library/Application\ Support/Code/User/
+# shellcheck source=scripts/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
+header "VS Code"
 
-code --install-extension vscodevim.vim
-code --install-extension codezombiech.gitignore
-code --install-extension zxh404.vscode-proto3
-code --install-extension golang.go
-code --install-extension ms-vsliveshare.vsliveshare
-code --install-extension adamhartford.vscode-base64
-code --install-extension ms-vscode-remote.remote-containers
-code --install-extension Llam4u.nerdtree
-code --install-extension eriklynd.json-tools
-code --install-extension GitHub.github-vscode-theme
-code --install-extension donjayamanne.git-extension-pack
-code --install-extension github.vscode-github-actions
-code --install-extension GitHub.codespaces
-code --install-extension GitHub.copilot
-code --install-extension GitHub.copilot-chat
-code --install-extension mikestead.dotenv
+user_dir="$HOME/Library/Application Support/Code/User"
 
+if [[ ! -d "$(dirname "$user_dir")" ]]; then
+  warn "VS Code isn't installed yet — run ./install.sh homebrew first"
+  exit 0
+fi
 
+mkdir -p "$user_dir"
 
+for file in settings.json keybindings.json; do
+  [[ -f "$DOTFILES/vscode/$file" ]] || continue
+  link "$DOTFILES/vscode/$file" "$user_dir/$file"
+done
 
+mkdir -p "$user_dir/snippets"
+for snippet in "$DOTFILES"/vscode/snippets/*.code-snippets; do
+  [[ -e "$snippet" ]] || continue
+  link "$snippet" "$user_dir/snippets/$(basename "$snippet")"
+done

@@ -1,18 +1,19 @@
+# brew bundle regenerates this on every run
 Brewfile.lock.json
 
-# General
+# Backups made by scripts/symlinks.sh
+*.backup
+*.backup.*
+
+# Machine-local overrides live in $HOME, but guard against a stray copy here
+*.local
+
+# macOS
 .DS_Store
 .AppleDouble
 .LSOverride
-
-# Icon must end with two \r
 Icon
-
-
-# Thumbnails
 ._*
-
-# Files that might appear in the root of a volume
 .DocumentRevisions-V100
 .fseventsd
 .Spotlight-V100
@@ -20,8 +21,6 @@ Icon
 .Trashes
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
-
-# Directories potentially created on remote AFP share
 .AppleDB
 .AppleDesktop
 Network Trash Folder
