@@ -1,0 +1,52 @@
+# Symlinked from ~/.dotfiles/home/.gitconfig
+#
+# This repo is public, so no identity lives here. Name, email, and the commit
+# signing key go in ~/.gitconfig.local, which install.sh writes.
+
+[init]
+	defaultBranch = main
+
+[push]
+	default = current
+	autoSetupRemote = true
+
+[pull]
+	rebase = true
+
+[fetch]
+	prune = true
+
+[rebase]
+	autoStash = true
+
+[core]
+	editor = code --wait
+
+[diff]
+	colorMoved = zebra
+
+[merge]
+	conflictstyle = zdiff3
+
+[branch]
+	sort = -committerdate
+
+[column]
+	ui = auto
+
+# Commit signing goes through 1Password's SSH agent rather than GPG.
+# The key itself and commit.gpgsign live in ~/.gitconfig.local.
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+
+# Clone over SSH even when something hands us an HTTPS URL. Needed for private
+# Go modules, since the go tool always fetches over HTTPS.
+[url "ssh://git@github.com/"]
+	insteadOf = https://github.com/
+
+# Identity and anything machine-specific. Last include wins.
+[include]
+	path = ~/.gitconfig.local
