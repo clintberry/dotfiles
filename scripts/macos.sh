@@ -392,6 +392,29 @@ else
 fi
 
 ###############################################################################
+# Caps Lock -> Escape
+#
+# hidutil mappings are wiped on every boot, so the real setting lives in a
+# LaunchAgent that reapplies it at login. home/Library/LaunchAgents holds it and
+# the symlinks step links it into place; this only loads it, so the remap takes
+# effect now instead of after a logout.
+###############################################################################
+
+caps_label="com.clintberry.capslock-to-escape"
+caps_agent="$HOME/Library/LaunchAgents/$caps_label.plist"
+
+if [[ -f "$caps_agent" ]]; then
+  launchctl bootout "gui/$UID/$caps_label" 2>/dev/null || true
+  if launchctl bootstrap "gui/$UID" "$caps_agent" 2>/dev/null; then
+    ok "Caps Lock remapped to Escape"
+  else
+    warn "couldn't load $caps_label — it will apply at next login"
+  fi
+else
+  skip "Caps Lock agent not linked yet — run ./install.sh symlinks first"
+fi
+
+###############################################################################
 # Apply
 ###############################################################################
 
